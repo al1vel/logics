@@ -1,1 +1,7 @@
-﻿export 'export_io.dart' if (dart.library.html) 'export_web.dart';
+import 'dart:io';
+
+Future<String> saveLog(String data) async {
+  final file = File('logics-${DateTime.now().microsecondsSinceEpoch}.csv');
+  await file.writeAsString(data);
+  return file.absolute.path;
+}

@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'logics.dart';
 import 'export.dart';
+import 'operations_screen.dart';
 
 void main() => runApp(
   MaterialApp(
@@ -98,6 +99,16 @@ class _LabState extends State<Lab> {
       appBar: AppBar(
         title: const Text('Логнормальные величины'),
         actions: [
+          IconButton(
+            tooltip: 'Операции с величинами',
+            icon: const Icon(Icons.calculate_outlined),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) =>
+                    OperationsScreen(values: values, initialAlpha: alpha),
+              ),
+            ),
+          ),
           IconButton(
             tooltip: 'Сохранить журнал CSV',
             onPressed: export,
