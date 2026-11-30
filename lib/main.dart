@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'logics.dart';
 import 'export.dart';
 import 'operations_screen.dart';
+import 'cluster_dialog.dart';
 
 void main() => runApp(
   MaterialApp(
@@ -158,6 +159,26 @@ class _LabState extends State<Lab> {
                 ),
             ],
           ),
+          if (stage == 1)
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: OutlinedButton.icon(
+                  icon: const Icon(Icons.scatter_plot_outlined),
+                  label: const Text('Кластеризация'),
+                  onPressed: () => showDialog<void>(
+                    context: context,
+                    builder: (_) => ClusterDialog(
+                      cuts: all,
+                      alpha: alpha,
+                      plot: (group) =>
+                          CustomPaint(painter: Plot(group, alpha, null)),
+                    ),
+                  ),
+                ),
+              ),
+            ),
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 12),
             child: Text('Величин: ${shown.length} из ${all.length}'),
